@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambaran Aplikasi Survei Kepuasan — MAN 1 Magelang</title>
+<style>
+  :root{
+    --hijau:#0f6b43; --hijau-2:#14895a; --hijau-muda:#e7f4ed; --emas:#c9971c; --emas-muda:#fbf3dc;
+    --teks:#1d2622; --abu:#5d6b65; --garis:#d9e2dd; --latar:#f3f5f4; --putih:#fff;
+    --merah:#c0392b; --biru:#2463a6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;background:#e9ecea;color:var(--teks);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+  .page{width:210mm;min-height:297mm;margin:16px auto;background:var(--putih);padding:20mm 20mm 18mm;box-shadow:0 2px 12px rgba(0,0,0,.08);position:relative}
+  h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+  h2{font-size:22px;color:var(--hijau);border-bottom:2px solid var(--hijau);padding-bottom:6px;margin-bottom:14px}
+  h2 .no{color:var(--emas);margin-right:8px}
+  h3{font-size:16px;margin-top:18px;color:var(--teks)}
+  p{margin:0 0 .8em}
+  ul,ol{margin:0 0 .9em;padding-left:1.3em}
+  li{margin-bottom:.25em}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 14px}
+  th,td{border:1px solid var(--garis);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--hijau-muda);color:var(--hijau);font-weight:600}
+  .muted{color:var(--abu)}
+  .small{font-size:12.5px}
+  .note{background:var(--emas-muda);border-left:4px solid var(--emas);padding:10px 12px;font-size:13.5px;margin:10px 0 14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{border:1px solid var(--garis);border-radius:8px;padding:12px 14px;background:#fff}
+  .card h4{color:var(--hijau);font-size:14.5px;margin-bottom:4px}
+  .card p{font-size:13.5px;margin:0}
+  .placeholder{background:#fff6d6;border-bottom:1px dashed var(--emas);padding:0 3px}
+  figure{margin:10px 0 18px;break-inside:avoid}
+  figcaption{font-size:12.5px;color:var(--abu);text-align:center;margin-top:6px}
+  .fig-no{font-weight:600;color:var(--teks)}
+
+  /* ---------- COVER ---------- */
+  .cover{display:flex;flex-direction:column;justify-content:space-between;padding:0;overflow:hidden}
+  .cover-top{background:linear-gradient(135deg,var(--hijau) 0%,var(--hijau-2) 100%);color:#fff;padding:28mm 20mm 22mm;position:relative}
+  .cover-top:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(255,255,255,.07)}
+  .cover .label{display:inline-block;background:var(--emas);color:#fff;font-weight:600;font-size:12px;letter-spacing:.1em;padding:4px 10px;border-radius:3px;margin-bottom:18px}
+  .cover h1{font-size:34px;margin-bottom:10px;max-width:150mm}
+  .cover .sub{font-size:17px;opacity:.92;max-width:150mm}
+  .cover-mid{padding:14mm 20mm;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cover-mid .kv{border-left:3px solid var(--emas);padding-left:12px}
+  .cover-mid .kv b{display:block;font-size:12px;color:var(--abu);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .cover-bottom{padding:0 20mm 18mm;color:var(--abu);font-size:13px;display:flex;justify-content:space-between;align-items:flex-end}
+  .logo-ph{width:64px;height:64px;border-radius:50%;border:2px dashed rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:10px;margin-bottom:22px;color:rgba(255,255,255,.85)}
+
+  /* ---------- TOC ---------- */
+  .toc{list-style:none;padding:0;counter-reset:t}
+  .toc li{display:flex;border-bottom:1px dotted var(--garis);padding:5px 0;font-size:14.5px}
+  .toc li span:first-child{color:var(--emas);font-weight:700;width:34px}
+
+  /* ---------- DEVICE FRAMES ---------- */
+  .tablet{background:#1f2724;border-radius:18px;padding:12px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .tablet .screen{background:var(--latar);border-radius:8px;overflow:hidden;aspect-ratio:4/3;display:flex;flex-direction:column;font-size:11px;line-height:1.35}
+  .phone{background:#1f2724;border-radius:24px;padding:9px;width:62mm;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .phone .screen{background:var(--latar);border-radius:16px;overflow:hidden;aspect-ratio:9/18.5;display:flex;flex-direction:column;font-size:10px;line-height:1.35}
+  .laptop{margin:0 auto}
+  .laptop .lid{background:#1f2724;border-radius:10px 10px 0 0;padding:8px 8px 6px}
+  .laptop .screen{background:var(--latar);aspect-ratio:16/10;overflow:hidden;display:flex;font-size:9.5px;line-height:1.35;border-radius:3px}
+  .laptop .base{height:10px;background:#b9c2be;border-radius:0 0 12px 12px;margin:0 -14px}
+
+  /* ---------- APP UI (mockup) ---------- */
+  .app-bar{background:var(--hijau);color:#fff;display:flex;align-items:center;gap:8px;padding:7px 12px;flex-shrink:0}
+  .app-bar .lg{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);font-size:7px;display:flex;align-items:center;justify-content:center}
+  .app-bar b{font-size:11.5px}
+  .app-bar .sp{flex:1}
+  .app-bar .chip{background:rgba(255,255,255,.18);border-radius:20px;padding:2px 8px;font-size:9px}
+  .body{flex:1;padding:12px 16px;display:flex;flex-direction:column;min-height:0}
+  .center{align-items:center;justify-content:center;text-align:center}
+  .big-title{font-size:21px;font-weight:700;color:var(--hijau);margin-bottom:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:9px 14px;font-weight:600;font-size:11.5px}
+  .btn-p{background:var(--hijau);color:#fff}
+  .btn-o{border:1.5px solid var(--hijau);color:var(--hijau);background:#fff}
+  .btn-g{background:var(--emas);color:#fff}
+  .btn-xl{padding:16px 22px;font-size:14px;border-radius:14px;min-width:150px;flex-direction:column}
+  .btn-xl .ic{font-size:24px}
+  .row{display:flex;gap:10px}
+  .foot{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#fff;border-top:1px solid var(--garis);font-size:9px;color:var(--abu);flex-shrink:0}
+  .acc{border:1.5px solid var(--biru);color:var(--biru);border-radius:20px;padding:2px 9px;font-weight:600}
+  .search{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:6px 10px;color:var(--abu);margin-bottom:8px}
+  .chips{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+  .chips span{border:1px solid var(--garis);background:#fff;border-radius:20px;padding:2px 9px;font-size:9.5px}
+  .chips span.on{background:var(--hijau);border-color:var(--hijau);color:#fff}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .svc{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:7px 6px;text-align:center;font-size:9px;font-weight:600}
+  .svc .ic{font-size:17px;display:block;margin-bottom:2px}
+  .svc.sel{border:2px solid var(--hijau);background:var(--hijau-muda)}
+  .steps{display:flex;gap:4px;margin-bottom:10px}
+  .steps i{flex:1;height:5px;border-radius:4px;background:var(--garis)}
+  .steps i.on{background:var(--hijau)}
+  .q-meta{font-size:10px;color:var(--abu);margin-bottom:2px}
+  .q-text{font-size:16px;font-weight:700;margin-bottom:4px}
+  .q-unsur{display:inline-block;background:var(--hijau-muda);color:var(--hijau);font-size:9px;font-weight:600;padding:2px 8px;border-radius:10px;margin-bottom:12px}
+  .emo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}
+  .emo{background:#fff;border:1.5px solid var(--garis);border-radius:12px;padding:12px 4px;text-align:center;font-weight:600;font-size:10px}
+  .emo .e{font-size:30px;display:block;margin-bottom:4px}
+  .emo.sel{border-color:var(--hijau);background:var(--hijau-muda);box-shadow:0 0 0 2px var(--hijau) inset}
+  .field{margin-bottom:8px}
+  .field .lb{font-weight:600;font-size:10px;margin-bottom:3px}
+  .seg{display:flex;gap:4px;flex-wrap:wrap}
+  .seg span{background:#fff;border:1px solid var(--garis);border-radius:7px;padding:4px 8px;font-size:9.5px}
+  .seg span.on{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+  .textarea{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:8px;color:var(--abu);height:60px;font-size:10px}
+  .navbtns{display:flex;justify-content:space-between;margin-top:auto;padding-top:8px}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--garis);margin-bottom:8px}
+  .tabs span{padding:5px 8px;font-size:9.5px;color:var(--abu)}
+  .tabs span.on{color:var(--hijau);border-bottom:2px solid var(--hijau);font-weight:600}
+  .info-box{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+  .info-box b{color:var(--hijau)}
+  .kv-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  .kv-mini div{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:6px 8px}
+  .kv-mini small{display:block;color:var(--abu);font-size:8.5px}
+  .kv-mini b{font-size:11px}
+
+  /* admin */
+  .side{width:23%;background:#163d2c;color:#cfe3d8;padding:10px 0;flex-shrink:0}
+  .side .brand{color:#fff;font-weight:700;padding:0 12px 10px;font-size:10.5px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px}
+  .side div.m{padding:5px 12px;font-size:9.5px}
+  .side div.m.on{background:rgba(255,255,255,.12);color:#fff;border-left:3px solid var(--emas);padding-left:9px}
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{background:#fff;border-bottom:1px solid var(--garis);padding:6px 12px;display:flex;justify-content:space-between;align-items:center}
+  .topbar b{font-size:11.5px}
+  .content{padding:9px 12px;flex:1;overflow:hidden}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}
+  .kpi{background:#fff;border:1px solid var(--garis);border-radius:7px;padding:7px 9px}
+  .kpi small{color:var(--abu);font-size:8.5px;display:block}
+  .kpi b{font-size:16px;display:block}
+  .kpi .tag{display:inline-block;font-size:8px;padding:1px 6px;border-radius:8px;background:var(--hijau-muda);color:var(--hijau);font-weight:600}
+  .panel{background:#fff;border:1px solid var(--garis);border-radius:7px;padding:7px 9px}
+  .panel h5{margin:0 0 6px;font-size:10px}
+  .bars .b{display:flex;align-items:center;gap:5px;margin-bottom:3.5px;font-size:8.5px}
+  .bars .b span:first-child{width:74px;color:var(--abu);white-space:nowrap}
+  .bars .track{flex:1;height:7px;background:var(--latar);border-radius:4px;overflow:hidden}
+  .bars .fill{height:100%;background:var(--hijau-2);border-radius:4px}
+  .bars .b span:last-child{width:22px;text-align:right;font-weight:600}
+  .mini-tbl{width:100%;border-collapse:collapse;font-size:8.5px;margin:0}
+  .mini-tbl th,.mini-tbl td{border:none;border-bottom:1px solid var(--garis);padding:3px 4px}
+  .mini-tbl th{background:none;color:var(--abu);font-weight:600}
+  .badge{display:inline-block;padding:0 6px;border-radius:8px;font-size:8px;font-weight:700}
+  .bA{background:#d9f2e4;color:#0f6b43}.bB{background:#e3edf9;color:#2463a6}.bC{background:#fbf0d3;color:#9a6d00}
+  .st-new{background:#fde3e0;color:var(--merah)}.st-pro{background:#fbf0d3;color:#9a6d00}.st-ok{background:#d9f2e4;color:#0f6b43}
+  .btn-s{display:inline-block;border-radius:5px;padding:3px 8px;font-size:8.5px;font-weight:600}
+
+  /* flow diagram */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px}
+  .flow .n{background:var(--hijau-muda);border:1px solid #b9dcc8;color:var(--hijau);border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;text-align:center}
+  .flow .n.alt{background:var(--emas-muda);border-color:#ecd593;color:#8a6400}
+  .flow .a{color:var(--abu);font-size:15px}
+
+  .arch{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:6px;margin:10px 0 16px}
+  .arch .box{border:1.5px solid var(--garis);border-radius:10px;padding:12px}
+  .arch .box h4{margin:0 0 6px;font-size:14px}
+  .arch .box ul{margin:0;font-size:13px}
+  .arch .mid{text-align:center;font-size:22px;color:var(--emas)}
+
+  .gantt{width:100%;border-collapse:collapse;font-size:12px}
+  .gantt th,.gantt td{border:1px solid var(--garis);padding:5px 4px;text-align:center}
+  .gantt td:first-child,.gantt th:first-child{text-align:left;width:40%}
+  .gantt td.x{background:var(--hijau-2)}
+  .gantt td.y{background:var(--emas)}
+
+  .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px;text-align:center;font-size:14px}
+  .sign .ln{margin-top:60px;border-top:1px solid var(--teks);padding-top:4px;font-weight:600}
+
+  .print-hint{position:fixed;right:16px;bottom:16px;background:var(--hijau);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff;font-size:14px;line-height:1.5}
+    .page{margin:0;box-shadow:none;break-after:page;width:210mm;min-height:297mm}
+    .print-hint{display:none}
+    .tablet,.phone{box-shadow:none}
+    .tablet[style*="mm"]{zoom:.82}
+  }
+  @media screen and (max-width:820px){
+    .page{width:100%;padding:18px;min-height:auto}
+    .grid2,.grid3,.cover-mid{grid-template-columns:1fr}
+  }
+  /* ---------- tambahan: gambaran aplikasi ---------- */
+  .hero{background:linear-gradient(135deg,var(--hijau) 0%,var(--hijau-2) 100%);color:#fff;margin:-20mm -20mm 16px;padding:16mm 20mm 12mm;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(255,255,255,.07)}
+  .hero .label{display:inline-block;background:var(--emas);color:#fff;font-weight:600;font-size:11px;letter-spacing:.1em;padding:3px 9px;border-radius:3px;margin-bottom:12px}
+  .hero h1{font-size:27px;margin-bottom:6px}
+  .hero .sub{font-size:15px;opacity:.92;max-width:160mm}
+  .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 16px}
+  .big3 .card{border-top:4px solid var(--hijau)}
+  .big3 .num{font-size:24px;font-weight:800;color:var(--emas);line-height:1}
+  .who{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .who .card{display:flex;gap:10px;align-items:flex-start}
+  .who .ic{font-size:24px;line-height:1}
+  .who ul{margin:4px 0 0;padding-left:1.1em;font-size:13px}
+  .tree{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .tree .col{border:1.5px solid var(--garis);border-radius:10px;overflow:hidden}
+  .tree .col .hd{background:var(--hijau);color:#fff;padding:8px 12px;font-weight:700;font-size:14px}
+  .tree .col.adm .hd{background:#163d2c}
+  .tree .col .hd small{display:block;font-weight:400;opacity:.85;font-size:11.5px}
+  .tree .it{padding:7px 12px;border-top:1px solid var(--garis);font-size:13px}
+  .tree .it b{display:block;color:var(--hijau);font-size:13.5px}
+  .tree .it span{color:var(--abu);font-size:12.5px}
+  .scr-title{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+  .scr-title .no{background:var(--emas);color:#fff;font-weight:700;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;flex-shrink:0}
+  .scr-title b{font-size:15.5px}
+  .does{font-size:13px;margin:8px 0 0;padding-left:1.2em}
+  .does li{margin-bottom:2px}
+  figure .does{text-align:left}
+  /* hasil per layanan */
+  .pl-row td{vertical-align:middle}
+  .split{display:flex;height:8px;border-radius:4px;overflow:hidden;width:100%;min-width:60px}
+  .split i{display:block;height:100%}
+  .split .p{background:var(--hijau-2)}.split .t{background:#e46a5d}
+  .st{display:inline-block;padding:1px 6px;border-radius:8px;font-size:8px;font-weight:700;white-space:nowrap}
+  .st-puas{background:#d9f2e4;color:#0f6b43}.st-cukup{background:#fbf0d3;color:#9a6d00}.st-tidak{background:#fde3e0;color:var(--merah)}
+  .verdict{display:flex;align-items:center;gap:8px;border-radius:7px;padding:6px 8px;margin-bottom:6px}
+  .verdict .e{font-size:22px;line-height:1}
+  .verdict b{font-size:12px;display:block}
+  .verdict.bad{background:#fde3e0;color:var(--merah)}
+  .legend{display:flex;gap:10px;justify-content:center;font-size:12.5px;margin:6px 0 0;color:var(--abu)}
+  .legend span{display:inline-flex;align-items:center;gap:4px}
+  .bars.narrow .b span:first-child{width:50px}
+  @media screen and (max-width:820px){.big3,.who,.tree{grid-template-columns:1fr}.hero{margin:-18px -18px 16px;padding:22px 18px}}
+</style>
+</head>
+<body>
+
+<button class="print-hint" onclick="window.print()">Cetak / Simpan PDF</button>
+
+<!-- ===================== HAL 1: APLIKASI INI UNTUK APA ===================== -->
+<section class="page">
+  <div class="hero">
+    <div class="label">GAMBARAN APLIKASI</div>
+    <h1>Aplikasi Survei Kepuasan Layanan</h1>
+    <div class="sub">MAN 1 Magelang — seperti apa aplikasinya, apa saja yang bisa dilakukan, dan siapa yang memakainya.</div>
+  </div>
+
+  <h2>Aplikasi ini untuk apa?</h2>
+  <p>Setelah dilayani di loket (TU, Kesiswaan, Kurikulum, BK, Perpustakaan, dll.), pengunjung <b>menilai layanan lewat tablet atau scan QR di HP</b>. Nilainya langsung diolah otomatis menjadi <b>Indeks Kepuasan Masyarakat (IKM)</b> yang bisa dipantau Kepala Madrasah kapan saja, tanpa rekap manual.</p>
+
+  <div class="big3">
+    <div class="card"><div class="num">1</div><h4>Pengunjung menilai layanan</h4><p>±1 menit, tanpa nama, cukup sentuh emoji. Lewat tablet di loket atau QR di HP.</p></div>
+    <div class="card"><div class="num">2</div><h4>Info layanan terbuka</h4><p>Syarat, alur, lama proses, dan biaya 29 layanan madrasah bisa dilihat siapa saja.</p></div>
+    <div class="card"><div class="num">3</div><h4>Pimpinan pantau hasilnya</h4><p>Nilai IKM, layanan terbaik/terendah, keluhan masuk, dan laporan siap cetak.</p></div>
+  </div>
+
+  <h2>Siapa yang memakai &amp; untuk apa</h2>
+  <div class="who">
+    <div class="card"><span class="ic">🙋</span><div><h4>Pengunjung</h4><p class="small muted">Siswa, orang tua, alumni, GTK, instansi/umum — tanpa login</p><ul><li>Mengisi survei kepuasan</li><li>Melihat syarat &amp; alur layanan</li><li>Menyampaikan saran/keluhan</li></ul></div></div>
+    <div class="card"><span class="ic">🏫</span><div><h4>Kepala Madrasah &amp; Waka</h4><p class="small muted">Hanya melihat, semua unit</p><ul><li>Melihat nilai IKM seluruh madrasah</li><li>Membandingkan layanan &amp; unit</li><li>Membaca keluhan &amp; tindak lanjutnya</li><li>Mengunduh laporan</li></ul></div></div>
+    <div class="card"><span class="ic">🗂️</span><div><h4>Petugas Unit</h4><p class="small muted">TU, Kesiswaan, Kurikulum, BK, Perpus, Sarpras, Kepegawaian, Humas</p><ul><li>Melihat nilai layanan unitnya</li><li>Menindaklanjuti saran &amp; keluhan</li><li>Memperbarui info syarat layanan</li></ul></div></div>
+    <div class="card"><span class="ic">⚙️</span><div><h4>Operator</h4><p class="small muted">Pengelola aplikasi</p><ul><li>Mengatur daftar layanan &amp; pertanyaan</li><li>Mengelola akun &amp; tablet kiosk</li><li>Mencetak QR code tiap loket</li></ul></div></div>
+  </div>
+</section>
+
+<!-- ===================== HAL 2: KERANGKA ===================== -->
+<section class="page">
+  <h2>Kerangka Aplikasi</h2>
+  <p>Aplikasi terdiri dari <b>dua bagian</b>: yang dilihat pengunjung, dan yang dipakai petugas &amp; pimpinan.</p>
+
+  <div class="tree">
+    <div class="col">
+      <div class="hd">A. Bagian Pengunjung<small>Tablet di loket &amp; HP (scan QR) · tanpa login</small></div>
+      <div class="it"><b>Layar Sambut</b><span>Ajakan isi survei + tombol info layanan</span></div>
+      <div class="it"><b>Isi Survei</b><span>Pilih layanan → data singkat → 9 pertanyaan emoji → saran → terima kasih</span></div>
+      <div class="it"><b>Info Standar Pelayanan</b><span>Syarat, alur, waktu, biaya, hasil, &amp; kanal pengaduan tiap layanan</span></div>
+      <div class="it"><b>QR Code per Loket</b><span>Scan → langsung ke survei layanan tersebut</span></div>
+      <div class="it"><b>Mode Aksesibilitas</b><span>Huruf besar &amp; kontras tinggi untuk lansia/disabilitas</span></div>
+      <div class="it"><b>Maklumat Pelayanan</b><span>Janji layanan, prioritas kelompok rentan, info klaim kompensasi</span></div>
+    </div>
+    <div class="col adm">
+      <div class="hd">B. Panel Admin<small>Laptop/PC petugas &amp; pimpinan · pakai login</small></div>
+      <div class="it"><b>Dashboard</b><span>Nilai IKM, mutu (A/B/C/D), jumlah responden, grafik, layanan terbaik &amp; terendah</span></div>
+      <div class="it"><b>Kepuasan per Layanan</b><span>Tiap layanan: puas / tidak puas (%), nilai, bagian yang paling dikeluhkan</span></div>
+      <div class="it"><b>Hasil Survei</b><span>Semua jawaban, bisa disaring per tanggal, layanan, unit</span></div>
+      <div class="it"><b>Saran &amp; Pengaduan</b><span>Kotak masuk keluhan → Baru → Diproses → Selesai + catatan tindak lanjut</span></div>
+      <div class="it"><b>Laporan IKM</b><span>Per bulan/triwulan/semester/tahun → cetak PDF &amp; Excel</span></div>
+      <div class="it"><b>Data Layanan</b><span>Kelola 29 layanan, unit, petugas, pertanyaan survei</span></div>
+      <div class="it"><b>Perangkat, Akun &amp; Pengaturan</b><span>Tablet kiosk, cetak QR, akun &amp; hak akses, logo/identitas</span></div>
+    </div>
+  </div>
+
+  <h3>Alurnya dalam satu baris</h3>
+  <div class="flow">
+    <div class="n alt">Dilayani di loket</div><span class="a">→</span>
+    <div class="n">Nilai lewat tablet / QR</div><span class="a">→</span>
+    <div class="n">Data masuk otomatis</div><span class="a">→</span>
+    <div class="n">IKM terhitung sendiri</div><span class="a">→</span>
+    <div class="n">Unit tindak lanjuti keluhan</div><span class="a">→</span>
+    <div class="n alt">Pimpinan pantau &amp; cetak laporan</div>
+  </div>
+  <div class="note">Penilaian memakai <b>9 unsur standar pemerintah</b> (persyaratan, prosedur, waktu, biaya, hasil layanan, kemampuan petugas, keramahan petugas, penanganan pengaduan, sarana prasarana), sehingga laporannya bisa langsung dipakai untuk <b>akreditasi dan Zona Integritas</b>.</div>
+</section>
+
+<!-- ===================== HAL 3: TAMPILAN PENGUNJUNG 1 ===================== -->
+<section class="page">
+  <h2>Tampilan Aplikasi — Pengunjung</h2>
+  <p class="small muted">Rancangan awal. Warna, logo, dan teks akhir menyesuaikan identitas madrasah. Angka hanya contoh.</p>
+
+  <figure>
+    <div class="scr-title"><span class="no">1</span><b>Layar Sambut (tablet di loket)</b></div>
+    <div class="tablet" style="width:138mm">
+      <div class="screen">
+        <div class="app-bar"><div class="lg">LOGO</div><b>MAN 1 Magelang</b><span class="sp"></span><span class="chip">Kamis, 3 Desember 2026 · 09.41</span></div>
+        <div class="body center">
+          <div style="font-size:11px;color:var(--abu);margin-bottom:4px">Assalamu'alaikum, selamat datang</div>
+          <div class="big-title">Bagaimana pelayanan kami hari ini?</div>
+          <div style="color:var(--abu);margin-bottom:18px;max-width:300px">Pendapat Anda membantu kami melayani lebih baik. Survei hanya ±1 menit dan tanpa nama.</div>
+          <div class="row">
+            <div class="btn btn-p btn-xl"><span class="ic">📝</span>Isi Survei Kepuasan</div>
+            <div class="btn btn-o btn-xl"><span class="ic">📋</span>Info Standar Pelayanan</div>
+          </div>
+        </div>
+        <div class="foot"><span class="acc">♿ Mode Aksesibilitas</span><span>Maklumat Pelayanan · Klaim Kompensasi</span></div>
+      </div>
+    </div>
+    <ul class="does"><li>Tablet selalu menyala di meja loket, mengajak pengunjung menilai layanan.</li><li>Bisa juga dipakai untuk melihat syarat &amp; alur layanan sebelum dilayani.</li></ul>
+  </figure>
+
+  <figure>
+    <div class="scr-title"><span class="no">2</span><b>Pilih Layanan</b></div>
+    <div class="tablet" style="width:138mm">
+      <div class="screen">
+        <div class="app-bar"><div class="lg">LOGO</div><b>Survei Kepuasan</b><span class="sp"></span><span class="chip">Langkah 1 dari 4</span></div>
+        <div class="body">
+          <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px">Layanan apa yang baru saja Anda terima?</div>
+          <div class="search">🔍 Cari layanan…</div>
+          <div class="chips"><span class="on">Semua</span><span>Peserta Didik</span><span>Alumni</span><span>Instansi &amp; Umum</span><span>GTK</span></div>
+          <div class="svc-grid">
+            <div class="svc"><span class="ic">🎓</span>Legalisir Ijazah</div>
+            <div class="svc sel"><span class="ic">📄</span>SK Siswa Aktif</div>
+            <div class="svc"><span class="ic">🔁</span>Mutasi Masuk</div>
+            <div class="svc"><span class="ic">↗️</span>Mutasi Keluar</div>
+            <div class="svc"><span class="ic">🆔</span>Perbaikan NISN</div>
+            <div class="svc"><span class="ic">💳</span>Pengajuan PIP</div>
+            <div class="svc"><span class="ic">📚</span>Perpustakaan</div>
+            <div class="svc"><span class="ic">🤝</span>Konsultasi BK</div>
+          </div>
+          <div class="navbtns"><span class="btn btn-o">← Kembali</span><span class="btn btn-p">Lanjut →</span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="does"><li>Pengunjung memilih layanan yang baru diterima; bisa cari atau saring per kelompok.</li><li>Kalau masuk lewat QR di loket, langkah ini terlewati otomatis.</li></ul>
+  </figure>
+</section>
+
+<!-- ===================== HAL 4: TAMPILAN PENGUNJUNG 2 ===================== -->
+<section class="page">
+  <figure>
+    <div class="scr-title"><span class="no">3</span><b>Data Singkat Pengunjung</b></div>
+    <div class="tablet" style="width:150mm">
+      <div class="screen">
+        <div class="app-bar"><div class="lg">LOGO</div><b>Survei Kepuasan</b><span class="sp"></span><span class="chip">Langkah 2 dari 4</span></div>
+        <div class="body">
+          <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:2px">Sedikit tentang Anda</div>
+          <div style="color:var(--abu);margin-bottom:8px">Data ini anonim dan hanya digunakan untuk statistik.</div>
+          <div class="field"><div class="lb">Saya adalah</div><div class="seg"><span>Siswa</span><span class="on">Orang Tua/Wali</span><span>Alumni</span><span>GTK</span><span>Instansi/Umum</span><span>Mahasiswa</span></div></div>
+          <div class="field"><div class="lb">Jenis kelamin</div><div class="seg"><span>Laki-laki</span><span class="on">Perempuan</span></div></div>
+          <div class="field"><div class="lb">Usia</div><div class="seg"><span>&lt; 20</span><span>20–30</span><span>31–40</span><span class="on">41–50</span><span>&gt; 50</span></div></div>
+          <div class="field"><div class="lb">Pendidikan terakhir</div><div class="seg"><span>SD</span><span>SMP</span><span class="on">SMA</span><span>D3</span><span>S1</span><span>S2+</span></div></div>
+          <div class="field"><div class="lb">Pekerjaan</div><div class="seg"><span>PNS/TNI/Polri</span><span>Swasta</span><span class="on">Wiraswasta</span><span>Pelajar</span><span>Lainnya</span></div></div>
+          <div class="navbtns"><span class="btn btn-o">← Kembali</span><span class="btn btn-p">Lanjut →</span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="does"><li>Cukup sentuh pilihan, tanpa mengetik dan tanpa nama.</li><li>Dipakai untuk statistik laporan (siapa saja yang dilayani).</li></ul>
+  </figure>
+
+  <figure>
+    <div class="scr-title"><span class="no">4</span><b>Pertanyaan Penilaian (9 pertanyaan)</b></div>
+    <div class="tablet" style="width:150mm">
+      <div class="screen">
+        <div class="app-bar"><div class="lg">LOGO</div><b>SK Siswa Aktif</b><span class="sp"></span><span class="chip">Pertanyaan 7 dari 9</span></div>
+        <div class="body center">
+          <div class="steps" style="width:100%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <div class="q-unsur">Unsur 7 · Perilaku Pelaksana</div>
+          <div class="q-text">Bagaimana kesopanan dan keramahan petugas<br>dalam memberikan pelayanan?</div>
+          <div style="height:12px"></div>
+          <div class="emo-row" style="max-width:420px">
+            <div class="emo"><span class="e">😞</span>Tidak sopan<br>&amp; ramah</div>
+            <div class="emo"><span class="e">😐</span>Kurang sopan<br>&amp; ramah</div>
+            <div class="emo"><span class="e">🙂</span>Sopan<br>&amp; ramah</div>
+            <div class="emo sel"><span class="e">😄</span>Sangat sopan<br>&amp; ramah</div>
+          </div>
+          <div style="margin-top:14px;color:var(--abu);font-size:9.5px">Sentuh salah satu pilihan untuk lanjut otomatis</div>
+        </div>
+        <div class="foot"><span>← Pertanyaan sebelumnya</span><span class="acc">♿ Mode Aksesibilitas</span></div>
+      </div>
+    </div>
+    <ul class="does"><li>Satu pertanyaan per layar, jawab dengan sentuh emoji → otomatis lanjut.</li><li>Ramah untuk segala usia; total pengisian sekitar 1 menit.</li></ul>
+  </figure>
+</section>
+
+<!-- ===================== HAL 5: TAMPILAN PENGUNJUNG 3 ===================== -->
+<section class="page">
+  <div class="grid2">
+    <figure>
+      <div class="scr-title"><span class="no">5</span><b>Saran &amp; Keluhan</b></div>
+      <div class="tablet">
+        <div class="screen">
+          <div class="app-bar"><div class="lg">LOGO</div><b>Survei Kepuasan</b><span class="sp"></span><span class="chip">Langkah 4/4</span></div>
+          <div class="body">
+            <div style="font-weight:700;font-size:12px;margin-bottom:2px">Ada saran untuk kami?</div>
+            <div style="color:var(--abu);margin-bottom:6px;font-size:9.5px">Opsional, boleh dilewati.</div>
+            <div class="textarea">Mohon ruang tunggu TU ditambah kursi…</div>
+            <div class="field" style="margin-top:6px"><div class="lb">No. HP (opsional, bila ingin dihubungi)</div><div class="search" style="margin:0">08xx-xxxx-xxxx</div></div>
+            <div class="navbtns"><span class="btn btn-o">Lewati</span><span class="btn btn-p">Kirim ✓</span></div>
+          </div>
+        </div>
+      </div>
+      <ul class="does"><li>Boleh diisi atau dilewati.</li><li>Masuk ke kotak keluhan unit terkait.</li></ul>
+    </figure>
+    <figure>
+      <div class="scr-title"><span class="no">6</span><b>Terima Kasih</b></div>
+      <div class="tablet">
+        <div class="screen">
+          <div class="app-bar"><div class="lg">LOGO</div><b>MAN 1 Magelang</b></div>
+          <div class="body center">
+            <div style="font-size:34px">🤲</div>
+            <div class="big-title" style="font-size:17px">Terima kasih!</div>
+            <div style="color:var(--abu);max-width:200px;margin-bottom:10px">Penilaian Anda sudah kami terima dan akan menjadi bahan perbaikan layanan.</div>
+            <div class="chip" style="background:var(--hijau-muda);color:var(--hijau);border-radius:20px;padding:3px 10px;font-size:9.5px">Kembali ke awal dalam 8 detik…</div>
+          </div>
+        </div>
+      </div>
+      <ul class="does"><li>Tablet kembali ke layar awal sendiri, siap untuk pengunjung berikutnya.</li></ul>
+    </figure>
+  </div>
+
+  <div class="grid2" style="margin-top:6px">
+    <figure>
+      <div class="scr-title"><span class="no">7</span><b>Survei di HP (scan QR)</b></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="app-bar"><div class="lg">LOGO</div><b>Survei Kepuasan</b></div>
+          <div class="body">
+            <div class="info-box" style="text-align:center"><small class="muted">Anda menilai layanan</small><br><b>Legalisir Ijazah</b></div>
+            <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="q-meta">Pertanyaan 3 dari 9 · Waktu Penyelesaian</div>
+            <div style="font-weight:700;font-size:12px;margin-bottom:10px">Bagaimana kecepatan waktu dalam memberikan pelayanan?</div>
+            <div class="emo" style="display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:5px;text-align:left"><span class="e" style="font-size:18px;margin:0">😞</span>Tidak cepat</div>
+            <div class="emo" style="display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:5px;text-align:left"><span class="e" style="font-size:18px;margin:0">😐</span>Kurang cepat</div>
+            <div class="emo sel" style="display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:5px;text-align:left"><span class="e" style="font-size:18px;margin:0">🙂</span>Cepat</div>
+            <div class="emo" style="display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:5px;text-align:left"><span class="e" style="font-size:18px;margin:0">😄</span>Sangat cepat</div>
+            <div class="navbtns"><span class="btn btn-o" style="padding:6px 10px">←</span><span class="btn btn-p" style="padding:6px 14px">Lanjut →</span></div>
+          </div>
+        </div>
+      </div>
+      <ul class="does"><li>QR ditempel di tiap loket; pengunjung pakai HP sendiri.</li><li>Layanan sudah otomatis terpilih.</li></ul>
+    </figure>
+    <figure>
+      <div class="scr-title"><span class="no">8</span><b>Info Standar Pelayanan</b></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="app-bar"><b>← Info Layanan</b></div>
+          <div class="body">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:2px">Legalisir Ijazah</div>
+            <div class="muted" style="font-size:9px;margin-bottom:8px">Unit: Tata Usaha</div>
+            <div class="kv-mini"><div><small>Waktu</small><b>1 hari kerja</b></div><div><small>Biaya</small><b>Gratis</b></div></div>
+            <div class="tabs"><span class="on">Persyaratan</span><span>Prosedur</span><span>Produk</span></div>
+            <div class="info-box"><b>1.</b> Fotokopi ijazah yang akan dilegalisir</div>
+            <div class="info-box"><b>2.</b> Menunjukkan ijazah asli</div>
+            <div class="info-box"><b>3.</b> Mengisi buku/formulir permohonan</div>
+            <div class="info-box muted" style="font-size:9px">Pengaduan: kotak saran, WhatsApp layanan, atau langsung ke Kepala TU</div>
+            <div style="margin-top:auto"><div class="btn btn-p" style="width:100%">📝 Nilai layanan ini</div></div>
+          </div>
+        </div>
+      </div>
+      <ul class="does"><li>Syarat, alur, lama proses, biaya tiap layanan terbuka untuk publik.</li><li>Langsung bisa lanjut menilai layanan.</li></ul>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== HAL 6: DASHBOARD ===================== -->
+<section class="page">
+  <h2>Tampilan Aplikasi — Pimpinan &amp; Petugas</h2>
+  <figure>
+    <div class="scr-title"><span class="no">9</span><b>Dashboard (yang dilihat Kepala Madrasah)</b></div>
+    <div class="laptop" style="width:170mm">
+      <div class="lid"><div class="screen" style="aspect-ratio:16/11.6">
+        <div class="side">
+          <div class="brand">SKM · MAN 1 Magelang</div>
+          <div class="m on">📊 Dashboard</div>
+          <div class="m">🗂️ Hasil Survei</div>
+          <div class="m">💬 Saran &amp; Pengaduan</div>
+          <div class="m">🖨️ Laporan IKM</div>
+          <div class="m">📁 Master Data</div>
+          <div class="m">📱 Perangkat &amp; QR</div>
+          <div class="m">👤 Pengguna</div>
+          <div class="m">⚙️ Pengaturan</div>
+        </div>
+        <div class="main">
+          <div class="topbar"><b>Dashboard</b><span class="muted">Periode: Triwulan IV 2026 ▾ &nbsp;·&nbsp; Semua Unit ▾ &nbsp;·&nbsp; 👤 Admin</span></div>
+          <div class="content">
+            <div class="kpis">
+              <div class="kpi"><small>Nilai IKM</small><b>86,25</b><span class="tag">Mutu B · Baik</span></div>
+              <div class="kpi"><small>Jumlah Responden</small><b>1.248</b><small>▲ 12% dari triwulan lalu</small></div>
+              <div class="kpi"><small>Saran Baru</small><b style="color:var(--merah)">12</b><small>5 menunggu tindak lanjut</small></div>
+              <div class="kpi"><small>Layanan Terbaik</small><b style="font-size:11.5px;margin:3px 0">Perpustakaan</b><span class="tag">IKM 93,10 · A</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:7px;margin-bottom:7px">
+              <div class="panel bars">
+                <h5>Nilai Rata-rata per Unsur (skala 1–4)</h5>
+                <div class="b"><span>U1 Persyaratan</span><div class="track"><div class="fill" style="width:88%"></div></div><span>3,52</span></div>
+                <div class="b"><span>U2 Prosedur</span><div class="track"><div class="fill" style="width:85%"></div></div><span>3,41</span></div>
+                <div class="b"><span>U3 Waktu</span><div class="track"><div class="fill" style="width:78%;background:var(--emas)"></div></div><span>3,12</span></div>
+                <div class="b"><span>U4 Biaya</span><div class="track"><div class="fill" style="width:96%"></div></div><span>3,85</span></div>
+                <div class="b"><span>U5 Produk</span><div class="track"><div class="fill" style="width:87%"></div></div><span>3,48</span></div>
+                <div class="b"><span>U6 Kompetensi</span><div class="track"><div class="fill" style="width:89%"></div></div><span>3,55</span></div>
+                <div class="b"><span>U7 Perilaku</span><div class="track"><div class="fill" style="width:91%"></div></div><span>3,63</span></div>
+                <div class="b"><span>U8 Pengaduan</span><div class="track"><div class="fill" style="width:82%"></div></div><span>3,29</span></div>
+                <div class="b"><span>U9 Sarpras</span><div class="track"><div class="fill" style="width:80%;background:var(--emas)"></div></div><span>3,20</span></div>
+              </div>
+              <div class="panel">
+                <h5>Tren IKM Bulanan</h5>
+                <svg viewBox="0 0 300 110" width="100%" style="display:block">
+                  <g stroke="#e3e8e5" stroke-width="1">
+                    <line x1="24" y1="10" x2="296" y2="10"/><line x1="24" y1="40" x2="296" y2="40"/><line x1="24" y1="70" x2="296" y2="70"/><line x1="24" y1="96" x2="296" y2="96"/>
+                  </g>
+                  <g font-size="7" fill="#5d6b65"><text x="2" y="13">95</text><text x="2" y="43">88</text><text x="2" y="73">80</text><text x="2" y="99">70</text></g>
+                  <rect x="24" y="10" width="272" height="30" fill="#e7f4ed" opacity=".6"/>
+                  <polyline fill="none" stroke="#14895a" stroke-width="2.2" points="34,66 70,62 106,57 142,59 178,53 214,49 250,46 286,45"/>
+                  <g fill="#14895a"><circle cx="34" cy="66" r="2.6"/><circle cx="70" cy="62" r="2.6"/><circle cx="106" cy="57" r="2.6"/><circle cx="142" cy="59" r="2.6"/><circle cx="178" cy="53" r="2.6"/><circle cx="214" cy="49" r="2.6"/><circle cx="250" cy="46" r="2.6"/><circle cx="286" cy="45" r="2.6"/></g>
+                  <g font-size="7" fill="#5d6b65" text-anchor="middle"><text x="34" y="107">Mei</text><text x="70" y="107">Jun</text><text x="106" y="107">Jul</text><text x="142" y="107">Agu</text><text x="178" y="107">Sep</text><text x="214" y="107">Okt</text><text x="250" y="107">Nov</text><text x="286" y="107">Des</text></g>
+                  <text x="292" y="20" font-size="7" fill="#0f6b43" text-anchor="end">Zona mutu A</text>
+                </svg>
+              </div>
+            </div>
+            <div class="panel">
+              <h5>IKM per Layanan</h5>
+              <table class="mini-tbl">
+                <tr><th>Layanan</th><th>Unit</th><th>Responden</th><th>IKM</th><th>Mutu</th><th>Unsur Terendah</th></tr>
+                <tr><td>Peminjaman Buku Perpustakaan</td><td>Perpustakaan</td><td>312</td><td>93,10</td><td><span class="badge bA">A</span></td><td>U9 Sarpras</td></tr>
+                <tr><td>Legalisir Ijazah</td><td>Tata Usaha</td><td>186</td><td>88,95</td><td><span class="badge bA">A</span></td><td>U3 Waktu</td></tr>
+                <tr><td>Surat Keterangan Siswa Aktif</td><td>Tata Usaha</td><td>154</td><td>86,40</td><td><span class="badge bB">B</span></td><td>U3 Waktu</td></tr>
+                <tr><td>Pengajuan PIP</td><td>Kesiswaan</td><td>97</td><td>79,25</td><td><span class="badge bB">B</span></td><td>U2 Prosedur</td></tr>
+                <tr><td>Perbaikan NISN</td><td>Tata Usaha</td><td>41</td><td>74,80</td><td><span class="badge bC">C</span></td><td>U3 Waktu</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <ul class="does">
+      <li><b>Nilai IKM &amp; mutu</b> madrasah langsung terlihat (A Sangat Baik · B Baik · C Kurang Baik · D Tidak Baik).</li>
+      <li><b>Nilai per unsur</b> menunjukkan bagian yang lemah, misalnya waktu penyelesaian atau sarana.</li>
+      <li><b>Peringkat layanan</b>: mana yang terbaik, mana yang perlu diperbaiki, dan unsur terendahnya.</li>
+      <li><b>Tren bulanan</b> untuk melihat apakah pelayanan membaik dari waktu ke waktu.</li>
+    </ul>
+  </figure>
+</section>
+
+<!-- ===================== HAL 7: HASIL PER LAYANAN ===================== -->
+<section class="page">
+  <figure>
+    <div class="scr-title"><span class="no">10</span><b>Hasil per Layanan: pengunjung puas atau tidak?</b></div>
+    <div class="laptop" style="width:170mm">
+      <div class="lid"><div class="screen" style="aspect-ratio:16/11.4">
+        <div class="side" style="width:17%">
+          <div class="brand">SKM · MAN 1 Magelang</div>
+          <div class="m">📊 Dashboard</div>
+          <div class="m on">😊 Kepuasan per Layanan</div>
+          <div class="m">🗂️ Hasil Survei</div>
+          <div class="m">💬 Saran &amp; Pengaduan</div>
+          <div class="m">🖨️ Laporan IKM</div>
+          <div class="m">📁 Master Data</div>
+        </div>
+        <div class="main">
+          <div class="topbar"><b>Kepuasan per Layanan</b><span class="muted">Periode: Triwulan IV 2026 ▾ &nbsp;·&nbsp; Semua Unit ▾ &nbsp;·&nbsp; Urutkan: Paling puas ▾</span></div>
+          <div class="content" style="display:grid;grid-template-columns:1.15fr 1fr;gap:7px">
+            <div class="panel">
+              <h5>Semua layanan (klik untuk lihat detail)</h5>
+              <table class="mini-tbl">
+                <tr><th>Layanan</th><th>Resp.</th><th style="width:28%">Puas / Tidak</th><th>Nilai</th><th>Kesimpulan</th></tr>
+                <tr class="pl-row"><td>Peminjaman Buku</td><td>312</td><td><div class="split"><i class="p" style="width:96%"></i><i class="t" style="width:4%"></i></div>96% puas</td><td>93,10 <span class="badge bA">A</span></td><td><span class="st st-puas">😄 Puas</span></td></tr>
+                <tr class="pl-row"><td>Konsultasi BK</td><td>58</td><td><div class="split"><i class="p" style="width:93%"></i><i class="t" style="width:7%"></i></div>93% puas</td><td>90,20 <span class="badge bA">A</span></td><td><span class="st st-puas">😄 Puas</span></td></tr>
+                <tr class="pl-row"><td>Legalisir Ijazah</td><td>186</td><td><div class="split"><i class="p" style="width:91%"></i><i class="t" style="width:9%"></i></div>91% puas</td><td>88,95 <span class="badge bA">A</span></td><td><span class="st st-puas">😄 Puas</span></td></tr>
+                <tr class="pl-row"><td>SK Siswa Aktif</td><td>154</td><td><div class="split"><i class="p" style="width:88%"></i><i class="t" style="width:12%"></i></div>88% puas</td><td>86,40 <span class="badge bB">B</span></td><td><span class="st st-puas">🙂 Puas</span></td></tr>
+                <tr class="pl-row"><td>Mutasi Masuk</td><td>23</td><td><div class="split"><i class="p" style="width:84%"></i><i class="t" style="width:16%"></i></div>84% puas</td><td>82,10 <span class="badge bB">B</span></td><td><span class="st st-puas">🙂 Puas</span></td></tr>
+                <tr class="pl-row"><td>Pengajuan PIP</td><td>97</td><td><div class="split"><i class="p" style="width:78%"></i><i class="t" style="width:22%"></i></div>78% puas</td><td>79,25 <span class="badge bB">B</span></td><td><span class="st st-puas">🙂 Puas</span></td></tr>
+                <tr class="pl-row" style="background:#fdf1ef"><td><b>Perbaikan NISN</b></td><td>41</td><td><div class="split"><i class="p" style="width:61%"></i><i class="t" style="width:39%"></i></div>61% puas</td><td>74,80 <span class="badge bC">C</span></td><td><span class="st st-tidak">😞 Tidak puas</span></td></tr>
+              </table>
+            </div>
+            <div class="panel">
+              <h5>Detail: Perbaikan NISN <span class="muted" style="font-weight:400">· Tata Usaha · 41 responden</span></h5>
+              <div class="verdict bad"><span class="e">😞</span><div><b>Pengunjung TIDAK PUAS</b><span style="font-size:8.5px">Nilai 74,80 · Mutu C (Kurang Baik)</span></div></div>
+              <div class="split" style="height:10px;margin-bottom:2px"><i class="p" style="width:61%"></i><i class="t" style="width:39%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:8.5px;margin-bottom:6px"><span style="color:var(--hijau)">25 orang puas (61%)</span><span style="color:var(--merah)">16 orang tidak puas (39%)</span></div>
+              <div class="bars narrow">
+                <div style="font-size:8.5px;font-weight:600;margin-bottom:3px">Yang paling dikeluhkan:</div>
+                <div class="b"><span>U3 Waktu</span><div class="track"><div class="fill" style="width:60%;background:#e46a5d"></div></div><span>2,40</span></div>
+                <div class="b"><span>U8 Aduan</span><div class="track"><div class="fill" style="width:69%;background:var(--emas)"></div></div><span>2,75</span></div>
+                <div class="b"><span>U9 Sarpras</span><div class="track"><div class="fill" style="width:70%;background:var(--emas)"></div></div><span>2,78</span></div>
+                <div class="b"><span>U2 Prosedur</span><div class="track"><div class="fill" style="width:71%;background:var(--emas)"></div></div><span>2,85</span></div>
+                <div class="b"><span>U4 Biaya</span><div class="track"><div class="fill" style="width:95%"></div></div><span>3,80</span></div>
+              </div>
+              <div style="font-size:8.5px;font-weight:600;margin:5px 0 3px">Saran terbaru dari pengunjung:</div>
+              <div class="info-box" style="font-size:8.5px;padding:4px 7px;margin-bottom:3px">"Sudah 2 minggu NISN belum berubah, tidak ada kabar…"</div>
+              <div class="info-box" style="font-size:8.5px;padding:4px 7px;margin-bottom:0">"Mohon diberi perkiraan selesainya kapan."</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <div class="legend"><span><span class="st st-puas">😄 Puas</span> mutu A (Sangat Baik) / B (Baik)</span><span><span class="st st-tidak">😞 Tidak puas</span> mutu C (Kurang Baik) / D (Tidak Baik)</span></div>
+    <ul class="does">
+      <li><b>Setiap layanan langsung terlihat puas atau tidak</b>, lengkap dengan persentase pengunjung yang puas dan yang tidak puas.</li>
+      <li>Layanan diurutkan dari yang paling memuaskan; yang <b>tidak puas ditandai merah</b> sehingga mudah ditemukan.</li>
+      <li>Klik satu layanan untuk melihat <b>alasannya</b>: bagian yang paling dikeluhkan (misalnya waktu penyelesaian) dan saran tertulis pengunjung.</li>
+      <li>Dihitung dari jawaban emoji: 🙂 dan 😄 dihitung puas, 😐 dan 😞 dihitung tidak puas.</li>
+    </ul>
+  </figure>
+</section>
+
+<!-- ===================== HAL 8: LAPORAN + SARAN ===================== -->
+<section class="page">
+  <figure>
+    <div class="scr-title"><span class="no">11</span><b>Laporan IKM</b></div>
+    <div class="laptop" style="width:170mm">
+      <div class="lid"><div class="screen" style="aspect-ratio:16/8.6">
+        <div class="side">
+          <div class="brand">SKM · MAN 1 Magelang</div>
+          <div class="m">📊 Dashboard</div>
+          <div class="m">🗂️ Hasil Survei</div>
+          <div class="m">💬 Saran &amp; Pengaduan</div>
+          <div class="m on">🖨️ Laporan IKM</div>
+          <div class="m">📁 Master Data</div>
+          <div class="m">📱 Perangkat &amp; QR</div>
+        </div>
+        <div class="main">
+          <div class="topbar"><b>Laporan IKM</b><span><span class="btn-s" style="background:var(--hijau);color:#fff">🖨️ Cetak PDF</span> <span class="btn-s" style="border:1px solid var(--hijau);color:var(--hijau)">⬇️ Ekspor Excel</span></span></div>
+          <div class="content">
+            <div class="chips"><span>Periode: <b>Semester II 2026</b> ▾</span><span>Layanan: <b>Semua Layanan</b> ▾</span><span>Unit: <b>Semua</b> ▾</span><span class="on">Tampilkan</span></div>
+            <div class="panel" style="margin-bottom:7px">
+              <div style="text-align:center;font-weight:700;font-size:10.5px">LAPORAN HASIL SURVEI KEPUASAN MASYARAKAT</div>
+              <div style="text-align:center;font-size:9px;margin-bottom:6px" class="muted">MAN 1 Magelang · Semester II (Juli – Desember) 2026 · 2.315 responden</div>
+              <table class="mini-tbl" style="text-align:center">
+                <tr><th style="text-align:left">Keterangan</th><th>U1</th><th>U2</th><th>U3</th><th>U4</th><th>U5</th><th>U6</th><th>U7</th><th>U8</th><th>U9</th></tr>
+                <tr><td style="text-align:left">Σ Nilai per unsur</td><td>8.149</td><td>7.894</td><td>7.223</td><td>8.913</td><td>8.056</td><td>8.218</td><td>8.403</td><td>7.616</td><td>7.408</td></tr>
+                <tr><td style="text-align:left">NRR per unsur</td><td>3,52</td><td>3,41</td><td>3,12</td><td>3,85</td><td>3,48</td><td>3,55</td><td>3,63</td><td>3,29</td><td>3,20</td></tr>
+                <tr><td style="text-align:left">NRR tertimbang</td><td>0,391</td><td>0,379</td><td>0,347</td><td>0,428</td><td>0,387</td><td>0,394</td><td>0,403</td><td>0,366</td><td>0,356</td></tr>
+              </table>
+              <div style="display:flex;gap:8px;margin-top:7px">
+                <div class="kpi" style="flex:1"><small>IKM Unit Pelayanan</small><b style="font-size:13px">3,450 × 25 = 86,25</b></div>
+                <div class="kpi" style="flex:1"><small>Mutu Pelayanan</small><b>B</b><span class="tag">Baik</span></div>
+                <div class="kpi" style="flex:1.3"><small>Profil Responden</small><span style="font-size:8.5px">L 46% · P 54% · Ortu 41% · Siswa 33% · Alumni 14% · Lainnya 12%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <ul class="does"><li>Pilih periode (bulan/triwulan/semester/tahun) &amp; layanan → laporan jadi otomatis sesuai format resmi.</li><li>Cetak PDF atau unduh Excel untuk arsip, akreditasi, dan Zona Integritas.</li></ul>
+  </figure>
+
+  <figure>
+    <div class="scr-title"><span class="no">12</span><b>Saran &amp; Pengaduan</b></div>
+    <div class="laptop" style="width:170mm">
+      <div class="lid"><div class="screen" style="aspect-ratio:16/8">
+        <div class="side">
+          <div class="brand">SKM · MAN 1 Magelang</div>
+          <div class="m">📊 Dashboard</div>
+          <div class="m">🗂️ Hasil Survei</div>
+          <div class="m on">💬 Saran &amp; Pengaduan</div>
+          <div class="m">🖨️ Laporan IKM</div>
+        </div>
+        <div class="main">
+          <div class="topbar"><b>Saran &amp; Pengaduan</b><span class="chips" style="margin:0"><span class="on">Semua (48)</span><span>Baru (12)</span><span>Diproses (5)</span><span>Selesai (31)</span></span></div>
+          <div class="content" style="display:grid;grid-template-columns:1.1fr 1fr;gap:7px">
+            <div class="panel">
+              <table class="mini-tbl">
+                <tr><th>Tanggal</th><th>Layanan</th><th>Isi</th><th>Status</th></tr>
+                <tr style="background:var(--hijau-muda)"><td>03/12</td><td>SK Siswa Aktif</td><td>Ruang tunggu TU kurang kursi…</td><td><span class="badge st-new">Baru</span></td></tr>
+                <tr><td>02/12</td><td>Perbaikan NISN</td><td>Prosesnya lama, mohon info…</td><td><span class="badge st-pro">Diproses</span></td></tr>
+                <tr><td>01/12</td><td>Legalisir Ijazah</td><td>Petugas ramah, terima kasih</td><td><span class="badge st-ok">Selesai</span></td></tr>
+                <tr><td>29/11</td><td>Pengajuan PIP</td><td>Syarat kurang jelas di awal…</td><td><span class="badge st-ok">Selesai</span></td></tr>
+              </table>
+            </div>
+            <div class="panel">
+              <h5>Detail Saran</h5>
+              <div style="font-size:9px" class="muted">SK Siswa Aktif · Orang Tua/Wali · 03/12/2026 09.44</div>
+              <div class="info-box" style="margin:5px 0;font-size:9.5px">"Mohon ruang tunggu TU ditambah kursi, saat ramai banyak yang berdiri."</div>
+              <div class="field"><div class="lb">Tindak lanjut</div><div class="textarea" style="height:34px;font-size:9px">Penambahan 6 kursi tunggu diajukan ke Sarpras…</div></div>
+              <div style="display:flex;gap:5px"><span class="btn-s" style="background:var(--emas);color:#fff">Tandai Diproses</span><span class="btn-s" style="background:var(--hijau);color:#fff">Selesai ✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <ul class="does"><li>Setiap keluhan tercatat dengan status <i>Baru → Diproses → Selesai</i>.</li><li>Petugas unit menulis tindak lanjutnya; pimpinan bisa memantau keluhan mana yang belum ditangani.</li></ul>
+  </figure>
+</section>
+
+</body>
+</html>
