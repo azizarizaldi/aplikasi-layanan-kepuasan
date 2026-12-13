@@ -29,7 +29,7 @@ const grid = computed(() => {
   <div class="tren">
     <svg :viewBox="`0 0 ${W} ${H}`" role="img" aria-label="Tren IKM bulanan">
       <!-- zona mutu A & B -->
-      <rect :x="P.l" :y="y(100)" :width="W - P.l - P.r" :height="y(88.31) - y(100)" fill="#e2f5eb" />
+      <rect :x="P.l" :y="y(100)" :width="W - P.l - P.r" :height="y(88.31) - y(100)" fill="#dcefe5" />
       <rect :x="P.l" :y="y(88.31)" :width="W - P.l - P.r" :height="y(76.61) - y(88.31)" fill="#eef8fd" />
       <text :x="W - P.r - 4" :y="y(100) + 12" text-anchor="end" class="zona">Mutu A</text>
       <text :x="W - P.r - 4" :y="y(88.31) + 12" text-anchor="end" class="zona">Mutu B</text>
@@ -37,10 +37,10 @@ const grid = computed(() => {
         <line :x1="P.l" :x2="W - P.r" :y1="y(v)" :y2="y(v)" stroke="#e3ebe7" />
         <text :x="P.l - 6" :y="y(v) + 4" text-anchor="end" class="ax">{{ v }}</text>
       </g>
-      <polyline :points="garis" fill="none" stroke="#05734f" stroke-width="2.5" stroke-linejoin="round" />
+      <polyline :points="garis" fill="none" stroke="#0e5c41" stroke-width="2.5" stroke-linejoin="round" />
       <g v-for="(t, i) in titik" :key="i">
         <text :x="t.x" :y="H - 8" text-anchor="middle" class="ax">{{ t.label }}</text>
-        <circle v-if="t.y != null" :cx="t.x" :cy="t.y" :r="hover === i ? 6 : 4" fill="#00b16c" stroke="#fff" stroke-width="2" />
+        <circle v-if="t.y != null" :cx="t.x" :cy="t.y" :r="hover === i ? 6 : 4" fill="#1a8a61" stroke="#fff" stroke-width="2" />
         <rect :x="t.x - 20" :y="P.t" width="40" :height="H - P.t - P.b" fill="transparent" @mouseenter="hover = i" @mouseleave="hover = null" />
       </g>
     </svg>
@@ -55,6 +55,6 @@ const grid = computed(() => {
 .tren { position: relative; }
 svg { width: 100%; height: auto; display: block; }
 .ax { font-size: 11px; fill: #5b6b64; }
-.zona { font-size: 10px; fill: #05734f; opacity: 0.7; }
+.zona { font-size: 10px; fill: #0e5c41; opacity: 0.7; }
 .tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--hijau-tua); color: #fff; font-size: 0.78rem; padding: 6px 10px; border-radius: 8px; pointer-events: none; white-space: nowrap; }
 </style>

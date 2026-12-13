@@ -142,11 +142,11 @@ tr.aktif td { background: var(--hijau-muda) !important; }
 .verdict { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
 .verdict b { display: block; font-size: 1.2rem; }
 .verdict span { font-size: 0.85rem; }
-.verdict.ok { background: #d6f3e3; color: #04613f; }
+.verdict.ok { background: var(--green-100); color: var(--green-700); }
 .verdict.bad { background: var(--merah-muda); color: var(--merah); }
 .split.besar { height: 14px; }
 .split-ket { display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 4px; gap: 8px; }
-.hijau { color: #04613f; }
+.hijau { color: var(--green-700); }
 .merah { color: var(--merah); }
 .saran { background: var(--latar); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; font-size: 0.92rem; }
 .saran small { display: block; margin-top: 2px; }

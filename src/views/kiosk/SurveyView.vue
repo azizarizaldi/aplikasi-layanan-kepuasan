@@ -2,11 +2,12 @@
 import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { repo } from '../../services/repo'
-import { KATEGORI, PROFIL_OPSI } from '../../data/seed'
-import { ArrowLeft, Backpack, BookOpen, BriefcaseBusiness, Building2, CircleCheckBig, GraduationCap, Search, Send, Users } from 'lucide-vue-next'
+import { PROFIL_OPSI } from '../../data/seed'
+import { ArrowLeft, Backpack, BookOpen, BriefcaseBusiness, Building2, CircleCheckBig, Clock3, GraduationCap, Hand, MessageSquareText, Phone, Send, ShieldCheck, Users } from 'lucide-vue-next'
 import LayananIcon from '../../components/LayananIcon.vue'
 import RatingFace from '../../components/RatingFace.vue'
-import { kelompokPerKategori } from '../../services/layanan'
+import KioskHero from '../../components/kiosk/KioskHero.vue'
+import LayananPicker from '../../components/kiosk/LayananPicker.vue'
 import { bunyiSelesai } from '../../services/suara'
 
 const route = useRoute()
@@ -73,14 +74,11 @@ const form = reactive({
   no_hp: '',
 })
 
-// filter pilih layanan
-const cari = ref('')
-const kat = ref('')
-const layananTampil = computed(() => {
-  const q = cari.value.trim().toLowerCase()
-  return layananList.value.filter((l) => (!kat.value || l.kategori === kat.value) && (!q || l.nama.toLowerCase().includes(q)))
-})
-const grupTampil = computed(() => kelompokPerKategori(layananTampil.value))
+const FAKTA = [
+  { ikon: Clock3, teks: '± 1 menit' },
+  { ikon: ShieldCheck, teks: 'Tanpa nama' },
+  { ikon: Hand, teks: 'Cukup sentuh' },
+]
 const layananDipilih = computed(() => layananList.value.find((l) => l.kode === form.layanan_kode))
 const pi = ref(0)
 const profilAktif = computed(() => PROFIL_TANYA.filter((t) => !OTOMATIS[form.profil.status]?.[t.key]))
@@ -216,7 +214,16 @@ watch(step, (s) => {
 </script>
 
 <template>
-  <section v-if="dimuat" class="survey">
+  <section v-if="dimuat" class="survey" :class="{ lebar: step === 'layanan' }">
+    <!-- HP: tombol kembali di atas, gaya aplikasi -->
+    <div v-if="step !== 'selesai'" class="topbar-hp">
+      <button class="back-hp" aria-label="Kembali" @click="kembali"><ArrowLeft :size="20" :stroke-width="2.2" /></button>
+      <div class="tb-tx">
+        <small>Langkah {{ langkahAktif + 1 }} dari {{ LANGKAH.length }}</small>
+        <b>{{ LANGKAH[langkahAktif] }}</b>
+      </div>
+    </div>
+
     <!-- progres -->
     <div v-if="step !== 'selesai'" class="progres">
       <div v-for="(n, i) in LANGKAH" :key="n" class="lk" :class="{ on: i <= langkahAktif, now: i === langkahAktif }">
@@ -226,23 +233,12 @@ watch(step, (s) => {
 
     <!-- 1. pilih layanan -->
     <div v-if="step === 'layanan'" class="step">
-      <h2>Layanan apa yang baru saja Anda terima?</h2>
-      <div class="cari-wrap"><Search :size="20" class="cari-ic" /><input v-model="cari" class="input" type="search" placeholder="Cari layanan…" aria-label="Cari layanan" /></div>
-      <div class="chips" style="margin: 10px 0 14px">
-        <button class="chip" :class="{ on: !kat }" @click="kat = ''">Semua</button>
-        <button v-for="k in KATEGORI" :key="k.id" class="chip" :class="{ on: kat === k.id }" @click="kat = k.id">{{ k.nama }}</button>
-      </div>
-      <section v-for="g in grupTampil" :key="g.id" class="grup">
-        <h3 v-if="grupTampil.length > 1" class="grup-judul">{{ g.nama }} <span>{{ g.items.length }}</span></h3>
-        <div class="svc-grid">
-          <button v-for="l in g.items" :key="l.kode" class="svc" :class="{ sel: form.layanan_kode === l.kode }" @click="pilihLayanan(l.kode)">
-            <LayananIcon :nama="l.ikon" :size="22" kotak />
-            <span class="nm">{{ l.nama }}</span>
-          </button>
-        </div>
-      </section>
-      <p v-if="!layananTampil.length" class="kosong">Layanan tidak ditemukan.</p>
-      <div class="nav"><button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Kembali</button></div>
+      <KioskHero eyebrow="Survei Kepuasan Masyarakat" :fakta="FAKTA">
+        <template #judul>Layanan apa yang baru saja <span>Anda terima?</span></template>
+        Sentuh salah satu layanan di bawah untuk mulai menilai. Pendapat Anda membantu kami melayani lebih baik.
+      </KioskHero>
+      <LayananPicker :layanan="layananList" :terpilih="form.layanan_kode" cta="Nilai layanan ini" @pilih="pilihLayanan" />
+      <div class="nav nav-solo"><button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Kembali</button></div>
     </div>
 
     <!-- 2. profil -->
@@ -258,7 +254,7 @@ watch(step, (s) => {
         </button>
       </div>
       <p class="muted hint">Sentuh salah satu pilihan untuk lanjut otomatis</p>
-      <div class="nav"><button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Kembali</button></div>
+      <div class="nav nav-solo"><button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Kembali</button></div>
     </div>
 
     <!-- 3. pertanyaan -->
@@ -273,25 +269,29 @@ watch(step, (s) => {
         </button>
       </div>
       <p class="muted hint">Sentuh salah satu pilihan untuk lanjut otomatis</p>
-      <div class="nav"><button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Sebelumnya</button></div>
+      <div class="nav nav-solo"><button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Sebelumnya</button></div>
     </div>
 
     <!-- 4. saran -->
-    <div v-else-if="step === 'saran'" class="step">
+    <div v-else-if="step === 'saran'" class="step saran">
       <h2>Ada saran atau keluhan untuk kami?</h2>
       <p class="muted sub">Opsional, boleh dilewati.</p>
-      <div class="field">
-        <label for="saran">Saran / kritik</label>
-        <textarea id="saran" v-model="form.saran" class="input" rows="4" maxlength="1000" placeholder="Tulis saran Anda di sini…"></textarea>
-      </div>
-      <div class="field">
-        <label for="hp">No. HP / WhatsApp <span class="muted">(opsional, bila ingin dihubungi)</span></label>
-        <input id="hp" v-model="form.no_hp" class="input" inputmode="tel" maxlength="20" placeholder="08xx-xxxx-xxxx" />
+      <div class="saran-card">
+        <div class="field">
+          <label for="saran" class="lb-ic"><MessageSquareText :size="17" /> Saran / kritik</label>
+          <textarea id="saran" v-model="form.saran" class="input" rows="4" maxlength="1000" placeholder="Tulis saran Anda di sini…"></textarea>
+          <span class="hitung">{{ form.saran.length }}/1000</span>
+        </div>
+        <div class="field">
+          <label for="hp" class="lb-ic"><Phone :size="17" /> No. HP / WhatsApp</label>
+          <input id="hp" v-model="form.no_hp" class="input" type="tel" inputmode="tel" maxlength="20" placeholder="08xx-xxxx-xxxx" />
+          <span class="ket">Opsional, isi bila ingin kami hubungi.</span>
+        </div>
       </div>
       <p v-if="galat" class="galat">{{ galat }}</p>
-      <div class="nav">
-        <button class="btn btn-o" @click="kembali"><ArrowLeft :size="18" /> Kembali</button>
-        <div style="display: flex; gap: 10px">
+      <div class="nav nav-saran">
+        <button class="btn btn-o btn-kembali" @click="kembali"><ArrowLeft :size="18" /> Kembali</button>
+        <div class="aksi">
           <button class="btn btn-g" :disabled="mengirim" @click="kirim(false)">Lewati & kirim</button>
           <button class="btn btn-p" :disabled="mengirim || !form.saran.trim()" @click="kirim(true)"><Send :size="18" /> Kirim</button>
         </div>
@@ -316,6 +316,7 @@ watch(step, (s) => {
 
 <style scoped>
 .survey { flex: 1; display: flex; flex-direction: column; max-width: 900px; width: 100%; margin: 0 auto; }
+.survey.lebar { max-width: 1040px; }
 .progres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
 .lk i { display: block; height: 6px; border-radius: 6px; background: var(--garis); margin-bottom: 6px; }
 .lk span { font-size: 0.8rem; color: var(--abu); }
@@ -335,11 +336,6 @@ h2 { font-size: 1.5rem; margin-bottom: 10px; }
 .kartu.sel { border-color: var(--hijau); background: var(--hijau-muda); box-shadow: 0 0 0 3px var(--hijau) inset; }
 .pilih.n2 .kartu { flex-basis: 280px; min-height: 96px; font-size: 1.2rem; }
 .pilih.n4 .kartu { flex-basis: 178px; }
-.svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.svc { background: #fff; border: 1.5px solid var(--garis); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 0.95rem; line-height: 1.3; min-height: 68px; display: flex; align-items: center; gap: 12px; text-align: left; }
-.svc .nm { flex: 1; }
-.svc:hover { border-color: var(--hijau-logo); }
-.svc.sel { border: 2.5px solid var(--hijau); background: var(--hijau-muda); }
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 16px; flex-wrap: wrap; }
 .tanya { align-items: center; text-align: center; }
 /* blok pertanyaan berada di tengah vertikal antara progres dan tombol navigasi */
@@ -370,9 +366,38 @@ h2 { font-size: 1.5rem; margin-bottom: 10px; }
   .emo { display: flex; align-items: center; gap: 14px; padding: 12px 16px; text-align: left; border-radius: 14px; }
   .emo .e { width: 40px; height: 40px; margin: 0; }
   .progres span { display: none; }
-  .svc-grid { grid-template-columns: 1fr; }
   .pilih { gap: 10px; }
   .kartu, .pilih.n2 .kartu, .pilih.n4 .kartu { flex: 0 1 calc(50% - 5px); min-height: 68px; font-size: 1rem; padding: 12px; }
   .kartu.ikon { min-height: 96px; }
+}
+/* ---------- topbar HP & step saran ---------- */
+.topbar-hp { display: none; }
+.saran-card { background: #fff; border: 1px solid var(--garis); border-radius: 18px; padding: 18px 18px 4px; box-shadow: var(--bayang); }
+.lb-ic { display: inline-flex; align-items: center; gap: 7px; }
+.lb-ic svg { color: var(--hijau); }
+.saran .field { position: relative; }
+.hitung { align-self: flex-end; font-size: 0.75rem; color: var(--abu); margin-top: -2px; }
+.ket { font-size: 0.8rem; color: var(--abu); }
+.aksi { display: flex; gap: 10px; }
+
+@media (max-width: 640px) {
+  .topbar-hp { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .back-hp { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--garis); color: var(--hijau); box-shadow: var(--bayang); cursor: pointer; transition: background 0.15s, transform 0.1s; }
+  .back-hp:active { transform: scale(0.94); background: var(--green-50); }
+  .tb-tx { display: flex; flex-direction: column; line-height: 1.2; }
+  .tb-tx small { font-size: 0.75rem; color: var(--abu); font-weight: 600; }
+  .tb-tx b { font-size: 1rem; color: var(--teks); }
+  .progres { margin-bottom: 18px; }
+  /* tombol kembali bawah tidak dipakai di HP */
+  .nav-solo, .btn-kembali { display: none; }
+  .tanya > .menilai { margin-top: 8px; }
+  .tanya .hint { margin-bottom: auto; padding-bottom: 16px; }
+
+  .saran h2 { font-size: 1.4rem; }
+  .saran-card { padding: 16px 14px 2px; border-radius: 16px; }
+  .saran .input { font-size: 16px; } /* cegah zoom otomatis iOS */
+  .nav-saran { padding-top: 18px; }
+  .aksi { width: 100%; flex-direction: column-reverse; gap: 8px; }
+  .aksi .btn { width: 100%; min-height: 52px; font-size: 1.02rem; border-radius: 14px; }
 }
 </style>

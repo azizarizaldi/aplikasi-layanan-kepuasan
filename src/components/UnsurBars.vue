@@ -34,6 +34,6 @@ const kelas = (v) => (v < 2.8 ? 'bad' : v < 3.2 ? 'warn' : '')
 .leg { margin: 8px 0 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-left: 4px; }
 .dot.g { background: var(--hijau-logo); }
-.dot.y { background: #e8c400; }
+.dot.y { background: var(--gold-500); }
 .dot.r { background: var(--merah-logo); }
 </style>

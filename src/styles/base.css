@@ -1,12 +1,30 @@
-/* Tema diambil dari logo MAN 1 Magelang: hijau, kuning, biru, merah */
+/* Tema mengikuti design tokens website man1magelang-web (public/assets/css/tokens.css):
+   hijau madrasah + emas, netral hangat. Nama variabel lama dipertahankan agar semua view ikut berubah. */
 :root {
-  --hijau: #05734f;        /* hijau tua logo — teks, tombol utama */
-  --hijau-tua: #03452f;    /* sidebar */
-  --hijau-logo: #00b16c;   /* hijau cerah logo — aksen, grafik */
-  --hijau-muda: #e2f5eb;
-  --kuning: #fff000;       /* kuning logo — aksen garis/latar, teks gelap di atasnya */
-  --kuning-muda: #fffbd1;
-  --emas: #8a6d00;         /* teks bernuansa kuning yang tetap terbaca */
+  /* skala brand (sama persis dengan website) */
+  --green-950: #04231a;
+  --green-900: #073527;
+  --green-800: #0a4a35;
+  --green-700: #0e5c41;
+  --green-600: #13714f;
+  --green-500: #1a8a61;
+  --green-100: #dcefe5;
+  --green-50: #eff7f2;
+  --gold-700: #8a6a12;
+  --gold-600: #a8821a;
+  --gold-500: #c9a227;
+  --gold-400: #ddb94a;
+  --gold-200: #f1e1a8;
+  --gold-50: #fbf6e4;
+
+  /* peran (dipakai komponen) */
+  --hijau: var(--green-700);      /* teks, tombol utama */
+  --hijau-tua: var(--green-900);  /* sidebar */
+  --hijau-logo: var(--green-500); /* aksen, grafik, progres */
+  --hijau-muda: var(--green-100);
+  --kuning: var(--gold-500);      /* aksen emas — garis/latar, teks gelap di atasnya */
+  --kuning-muda: var(--gold-50);
+  --emas: var(--gold-700);        /* teks bernuansa emas yang tetap terbaca */
   --biru: #00b2ed;
   --biru-teks: #0a6a99;
   --biru-muda: #e0f4fc;
@@ -14,13 +32,16 @@
   --merah-logo: #ed3833;
   --merah-muda: #fde4e2;
   --oranye: #f7a446;
-  --teks: #17261f;
-  --abu: #5b6b64;
-  --garis: #d9e3de;
-  --latar: #f2f6f4;
+  --teks: #111a16;
+  --abu: #56665d;
+  --garis: #e4e8e3;
+  --latar: #f7f6f0;
   --putih: #ffffff;
-  --radius: 12px;
-  --bayang: 0 1px 3px rgba(3, 69, 47, 0.08), 0 4px 14px rgba(3, 69, 47, 0.06);
+  --radius: 14px;
+  --bayang: 0 1px 2px rgb(7 53 39 / 0.06), 0 1px 3px rgb(7 53 39 / 0.08);
+  --bayang-md: 0 4px 12px -2px rgb(7 53 39 / 0.10), 0 2px 6px -2px rgb(7 53 39 / 0.06);
+  --bayang-lg: 0 24px 48px -16px rgb(7 53 39 / 0.25);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fs: 16px;
 }
 
@@ -52,17 +73,17 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5em; }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-p { background: var(--hijau); color: #fff; }
-.btn-p:hover:not(:disabled) { background: #04613f; }
+.btn-p:hover:not(:disabled) { background: var(--green-800); }
 .btn-o { border-color: var(--hijau); color: var(--hijau); background: #fff; }
 .btn-o:hover:not(:disabled) { background: var(--hijau-muda); }
-.btn-k { background: var(--kuning); color: var(--teks); border-color: #e6d800; }
+.btn-k { background: var(--kuning); color: var(--green-950); border-color: var(--gold-600); }
 .btn-m { background: var(--merah); color: #fff; }
 .btn-g { background: transparent; color: var(--hijau); }
 .btn-g:hover { background: var(--hijau-muda); }
 .btn-sm { padding: 6px 12px; font-size: 0.875rem; border-radius: 8px; }
 .btn-xl { padding: 22px 28px; font-size: 1.25rem; border-radius: 16px; flex-direction: column; min-width: 240px; }
 .btn-xl .ic { font-size: 2.2rem; }
-:focus-visible { outline: 3px solid var(--biru); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
 
 /* ---------- kartu & panel ---------- */
 .card { background: var(--putih); border: 1px solid var(--garis); border-radius: var(--radius); padding: 16px 18px; }
@@ -85,15 +106,15 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5em; }
 
 /* ---------- badge ---------- */
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
-.mutu-A { background: #d6f3e3; color: #04613f; }
+.mutu-A { background: var(--green-100); color: var(--green-700); }
 .mutu-B { background: var(--biru-muda); color: var(--biru-teks); }
 .mutu-C { background: #fff4c2; color: #7a5d00; }
 .mutu-D { background: var(--merah-muda); color: var(--merah); }
-.st-puas { background: #d6f3e3; color: #04613f; }
+.st-puas { background: var(--green-100); color: var(--green-700); }
 .st-tidak { background: var(--merah-muda); color: var(--merah); }
 .st-baru { background: var(--merah-muda); color: var(--merah); }
 .st-diproses { background: #fff4c2; color: #7a5d00; }
-.st-selesai { background: #d6f3e3; color: #04613f; }
+.st-selesai { background: var(--green-100); color: var(--green-700); }
 
 /* ---------- form ---------- */
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
@@ -137,7 +158,7 @@ textarea.input { resize: vertical; min-height: 90px; }
 .bar-row .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .track { height: 10px; background: #e8efeb; border-radius: 999px; overflow: hidden; }
 .fill { height: 100%; border-radius: 999px; background: var(--hijau-logo); }
-.fill.warn { background: #e8c400; }
+.fill.warn { background: var(--gold-500); }
 .fill.bad { background: var(--merah-logo); }
 .split { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #e8efeb; min-width: 80px; }
 .split i { display: block; height: 100%; }
@@ -157,7 +178,7 @@ textarea.input { resize: vertical; min-height: 90px; }
 
 /* ---------- mode aksesibilitas (kelompok rentan) ---------- */
 html.a11y { --fs: 20px; --abu: #2f3d37; --garis: #8aa197; --latar: #ffffff; }
-html.a11y .kiosk .btn, html.a11y .kiosk .seg button, html.a11y .kiosk .kartu, html.a11y .kiosk .chip { border-width: 2.5px; }
+html.a11y .kiosk .btn, html.a11y .kiosk .seg button, html.a11y .kiosk .kartu, html.a11y .kiosk .chip, html.a11y .kiosk .svc, html.a11y .kiosk .kat-btn { border-width: 2.5px; }
 html.a11y .kiosk .emo { border-width: 3px; }
 
 /* ---------- cetak ---------- */

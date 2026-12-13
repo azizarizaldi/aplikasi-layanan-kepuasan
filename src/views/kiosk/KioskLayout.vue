@@ -109,7 +109,9 @@ const jam = () => sekarang.value.toLocaleTimeString('id-ID', { hour: '2-digit', 
 .kiosk { min-height: 100vh; display: flex; flex-direction: column; }
 .tanpa-kursor, .tanpa-kursor :deep(*) { cursor: none !important; }
 .k-head {
-  background: linear-gradient(120deg, var(--hijau) 0%, #078a5c 60%, var(--hijau-logo) 100%);
+  /* sama dengan header website: hijau tua madrasah + garis emas */
+  background: linear-gradient(120deg, var(--green-900) 0%, var(--green-800) 55%, var(--green-700) 100%);
+  border-bottom: 3px solid var(--gold-500);
   color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px;
 }
 .k-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; background: none; border: 0; padding: 0; cursor: default; text-align: left; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -124,7 +126,7 @@ const jam = () => sekarang.value.toLocaleTimeString('id-ID', { hour: '2-digit', 
 .k-refresh:active svg { transform: rotate(120deg); transition: transform 0.2s; }
 .k-clock { text-align: right; line-height: 1.25; }
 .k-clock span { display: block; font-size: 0.85rem; opacity: 0.9; }
-.k-clock b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.k-clock b { color: var(--gold-200); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .k-main { flex: 1; display: flex; flex-direction: column; padding: 24px 20px; width: 100%; max-width: 1080px; margin: 0 auto; }
 .k-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 24px; background: #fff; border-top: 1px solid var(--garis); font-size: 0.88rem; }
 .k-copy { color: var(--abu); font-size: inherit; opacity: 0.85; }

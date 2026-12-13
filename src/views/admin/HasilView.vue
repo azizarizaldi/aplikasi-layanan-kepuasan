@@ -142,7 +142,7 @@ function eksporCSV() {
 .f .input { padding: 7px 10px; min-width: 150px; max-width: 240px; font-weight: 400; color: var(--teks); }
 .nowrap { white-space: nowrap; }
 td.n1 { color: var(--merah); font-weight: 700; }
-td.n2 { color: #9a6d00; font-weight: 600; }
+td.n2 { color: var(--emas); font-weight: 600; }
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
 .profil { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .profil span { background: var(--latar); border-radius: 999px; padding: 3px 10px; font-size: 0.85rem; }
